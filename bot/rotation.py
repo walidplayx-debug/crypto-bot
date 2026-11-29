@@ -28,9 +28,15 @@ REBALANCE = [1, 3, 7]
 SIZING = ["equal", "invvol"]     # equal weights, or calmer coins get bigger weights
 UNIVERSE = ["core5", "all", "top10"]   # 5 core coins, all coins, or the 10 most traded at that time
 CORE5 = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "DOGEUSDT"]
-STOPS = [0.15, 0.25]             # emergency stops tried on the winner (kept only if they help)
-KEYS = ["lookback", "longs", "short", "filter", "rebalance", "sizing", "universe", "stop"]
-LIVE_VERSION = 3
+# Exit rules tried on the winner (kept only if they clearly help on train + validation).
+# All are checked on the daily close and executed at the next open.
+STOPS = [0, 0.10, 0.15, 0.25]     # stop-loss: loss since entry
+TAKES = [0, 0.20, 0.40, 0.80]     # take-profit: gain since entry
+TRAILS = [0, 0.15, 0.25]          # trailing stop: drop from the best close since entry
+MOMX = [0, 1]                     # exit early when the coin's own momentum flips sign
+KEYS = ["lookback", "longs", "short", "filter", "rebalance", "sizing", "universe",
+        "stop", "take", "trail", "mom_exit"]
+LIVE_VERSION = 4
 FILTER_AR = {"none": "بدون فلتر", "btc_ema50": "BTC فوق EMA 50 يوم",
              "btc_ema200": "BTC فوق EMA 200 يوم", "breadth": "متوسط زخم السوق إيجابي"}
 
@@ -73,7 +79,7 @@ def prepare(o, c, dv):
 
 
 def weights_for(params, P):
-    L, k, short, filt, R, sizing, univ, stop = params
+    L, k, short, filt, R, sizing, univ, stop, take, trail, momx = params
     c = P["c"]
     if L not in P["mom"]:
         P["mom"][L] = np.where(P["listed"], (c / c.shift(L) - 1).to_numpy(), np.nan)
@@ -90,6 +96,7 @@ def weights_for(params, P):
     W = np.zeros((T, N))
     prev = np.zeros(N)
     entry = np.full(N, np.nan)
+    best = np.full(N, np.nan)        # best close in our favour since entry (for the trailing stop)
     Cl, Op, vol, rank = P["C"], P["O"], P["vol"], P["rank"]
     for t in range(T):
         if t % R == 0:
@@ -117,18 +124,32 @@ def weights_for(params, P):
                         w[i] = z if i in longs else -z
         else:
             w = prev.copy()
-        if stop:   # emergency stop: close a position that is down `stop` since entry (checked on the close)
-            held = (w != 0) & (np.sign(w) == np.sign(prev)) & np.isfinite(entry)
-            if held.any():
-                pnl = np.sign(w[held]) * (Cl[t, held] / entry[held] - 1)
-                idx = np.flatnonzero(held)[pnl <= -stop]
-                w[idx] = 0
+        held = (w != 0) & (np.sign(w) == np.sign(prev)) & np.isfinite(entry)
+        if held.any() and (stop or take or trail or momx):
+            hi = np.flatnonzero(held)
+            sg = np.sign(w[hi])
+            px = Cl[t, hi]
+            pnl = sg * (px / entry[hi] - 1)
+            best[hi] = np.where(sg > 0, np.fmax(best[hi], px), np.fmin(best[hi], px))
+            out = np.zeros(len(hi), bool)
+            if stop:
+                out |= pnl <= -stop
+            if take:
+                out |= pnl >= take
+            if trail:
+                out |= sg * (px / best[hi] - 1) <= -trail
+            if momx:
+                out |= sg * M[t, hi] < 0
+            w[hi[out]] = 0
         new = (w != 0) & (np.sign(w) != np.sign(prev))
         if new.any():
             nxt = Op[t + 1] if t + 1 < T else Cl[t]
             entry[new] = nxt[new]
+            best[new] = nxt[new]
         entry[w == 0] = np.nan
+        best[w == 0] = np.nan
         W[t] = prev = w
+    P["state"] = {"entry": entry.copy(), "best": best.copy()}
     return W
 
 
@@ -227,7 +248,7 @@ def metrics(r, changes):
 
 
 def describe(params):
-    L, k, short, filt, R, sizing, univ, stop = params
+    L, k, short, filt, R, sizing, univ, stop, take, trail, momx = params
     every = "كل يوم" if R == 1 else f"كل {R} أيام"
     n_ar = {1: "عملة", 2: "عملتين", 3: "3 عملات"}
     txt = [f"{every}: رتّب العملات حسب صعودها آخر {L} يوم",
@@ -239,8 +260,17 @@ def describe(params):
     txt.append({"top10": "من بين أكبر 10 عملات حسب حجم التداول آخر 30 يوم",
                 "core5": "من بين 5 عملات أساسية: BTC، ETH، BNB، SOL، DOGE"}.get(univ, "من بين كل العملات بالقائمة"))
     txt.append("حجم الصفقة حسب التذبذب: العملة الأهدى بتاخد حجم أكبر" if sizing == "invvol" else "كل الصفقات بنفس الحجم")
+    ex = []
     if stop:
-        txt.append(f"وقف طوارئ: إذا صفقة خسرت {int(stop * 100)}% بتسكّر بدون ما تستنى المراجعة")
+        ex.append(f"وقف خسارة {int(stop * 100)}%")
+    if take:
+        ex.append(f"هدف ربح {int(take * 100)}%")
+    if trail:
+        ex.append(f"وقف متحرك {int(trail * 100)}% من أحسن سعر")
+    if momx:
+        ex.append("خروج إذا زخم العملة انقلب")
+    txt.append(("الخروج قبل المراجعة: " + "، ".join(ex) + " (على الإغلاق اليومي)") if ex
+               else "الخروج بس بالمراجعة، لما يتغيّر الترتيب (قواعد الوقف والهدف انجربت وما حسّنت)")
     return txt
 
 
@@ -253,14 +283,19 @@ def _row(params, P):
 def run():
     o, c, dv = daily_panel()
     P = prepare(o, c, dv)
-    rows = [_row(p_ + (0,), P) for p_ in itertools.product(LOOKBACKS, LONGS, SHORTS, FILTERS, REBALANCE, SIZING, UNIVERSE)]
+    NOX = (0, 0, 0, 0)
+    rows = [_row(p_ + NOX, P) for p_ in itertools.product(LOOKBACKS, LONGS, SHORTS, FILTERS, REBALANCE, SIZING, UNIVERSE)]
     rows.sort(key=lambda x: x["robust"], reverse=True)
-    best = rows[0]
-    # emergency stop: tried on the winner, kept only if it clearly helps on training + validation
-    for sp in STOPS:
-        cand = _row(best["params"][:7] + (sp,), P)
-        if cand["robust"] > best["robust"] + 0.01:
-            best = cand
+    best = base_best = rows[0]
+    # exit rules: tried on the winner, kept only if they clearly help on training + validation
+    exit_rows = []
+    for ex in itertools.product(STOPS, TAKES, TRAILS, MOMX):
+        if ex == NOX:
+            continue
+        exit_rows.append(_row(base_best["params"][:7] + ex, P))
+    top_exit = max(exit_rows, key=lambda x: x["robust"])
+    if top_exit["robust"] > base_best["robust"] + 0.01:
+        best = top_exit
     lv = live_state(c)
     if lv:                    # once live, always show the frozen live settings
         frozen = tuple(lv["params"])
@@ -283,12 +318,19 @@ def run():
     # what each improvement does for the chosen momentum settings (picked on train + validation only)
     base = best["params"][:5]
     u, z = best["params"][6], best["params"][5]
-    variants = [("5 عملات أساسية، حجم متساوي", base + ("equal", "core5", 0)),
-                ("كل الـ18 عملة، حجم متساوي", base + ("equal", "all", 0)),
-                ("أكبر 10 حسب حجم التداول، حجم متساوي", base + ("equal", "top10", 0)),
-                ("+ حجم حسب التذبذب", base + ("invvol", u, 0)),
-                ("+ وقف طوارئ 15%", base + (z, u, 0.15)),
-                ("+ وقف طوارئ 25%", base + (z, u, 0.25))]
+    bx = max(exit_rows, key=lambda x: x["robust"]) if exit_rows else None
+    variants = [("5 عملات أساسية، حجم متساوي", base + ("equal", "core5") + NOX),
+                ("كل الـ18 عملة، حجم متساوي", base + ("equal", "all") + NOX),
+                ("أكبر 10 حسب حجم التداول، حجم متساوي", base + ("equal", "top10") + NOX),
+                ("+ حجم حسب التذبذب", base + ("invvol", u) + NOX),
+                ("+ وقف خسارة 15%", base + (z, u, 0.15, 0, 0, 0)),
+                ("+ هدف 40%", base + (z, u, 0, 0.40, 0, 0)),
+                ("+ وقف متحرك 25%", base + (z, u, 0, 0, 0.25, 0)),
+                ("+ خروج إذا انقلب الزخم", base + (z, u, 0, 0, 0, 1))]
+    if bx is not None:
+        variants.append(("+ أفضل تركيبة وقف/هدف (" + "، ".join(
+            f"{n} {int(v * 100)}%" for n, v in zip(["وقف", "هدف", "متحرك"], bx["params"][7:10]) if v)
+            + ("، زخم" if bx["params"][10] else "") + ")", bx["params"]))
     compare = []
     for name, prm in variants:
         x = next((y for y in rows if y["params"] == prm), None) or _row(prm, P)
@@ -327,10 +369,23 @@ def live_update(best_params, P):
               "symbols": list(c.columns), "log": []}
     params = tuple(st["params"])
     r, _, W = simulate(params, P)
+    stv = P["state"]
+    stop, take, trail = params[7], params[8], params[9]
     day = c.index[-1]
-    pos = [{"symbol": sym, "side": "long" if w > 0 else "short", "weight": round(abs(float(w)), 2),
-            "price": round(float(c[sym].iloc[-1]), 6)}
-           for sym, w in zip(c.columns, W[-1]) if abs(w) > 1e-9]
+    pos = []
+    for j, (sym, w) in enumerate(zip(c.columns, W[-1])):
+        if abs(w) < 1e-9:
+            continue
+        sg = 1 if w > 0 else -1
+        e = stv["entry"][j]
+        if not np.isfinite(e):
+            e = float(c[sym].iloc[-1])   # opens at the next open; the close is the best estimate
+        b = stv["best"][j] if np.isfinite(stv["best"][j]) else e
+        pos.append({"symbol": sym, "side": "long" if w > 0 else "short", "weight": round(abs(float(w)), 2),
+                    "price": round(float(c[sym].iloc[-1]), 6), "entry": round(float(e), 6),
+                    "stop_px": round(float(e * (1 - sg * stop)), 6) if stop else None,
+                    "take_px": round(float(e * (1 + sg * take)), 6) if take else None,
+                    "trail_px": round(float(b * (1 - sg * trail)), 6) if trail else None})
     key = sorted([p_["symbol"], p_["side"], p_["weight"]] for p_ in pos)
     last = st["log"][-1] if st["log"] else None
     if last is None or (last["key"] != key and str(day.date()) > last["date"]):

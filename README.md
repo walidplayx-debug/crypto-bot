@@ -12,7 +12,7 @@ Every few days the coins are ranked by how much they rose over the last N days:
 
 - **buy the strongest** (only if their momentum is positive),
 - **short the weakest** (only if its momentum is negative),
-- hold until the next review; no leverage, no stop-loss.
+- hold until the next review, or exit earlier on the exit rules the search picked (stop-loss, take-profit, trailing stop, or momentum flip; checked on the daily close); no leverage.
 
 The idea: coins that are rising tend to keep rising for a while, and falling coins keep falling (momentum).
 

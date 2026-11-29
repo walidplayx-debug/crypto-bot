@@ -29,8 +29,9 @@ def main():
     lines = ["# 📡 إشارات التناوب", "", f"آخر تحديث: **{out['updated']}**", "",
              f"## الإشارة الحالية (إغلاق {L['as_of']})", ""]
     if L["positions"]:
-        lines += ["| | العملة | الحجم | السعر وقت الإشارة |", "|---|---|---|---|"]
-        lines += [f"| {side[x['side']]} | {x['symbol']} | {round(x['weight'] * 100)}% | {x['price']} |" for x in L["positions"]]
+        lines += ["| | العملة | الحجم | الدخول | 🛑 وقف | 🎯 هدف | ↘️ متحرك |", "|---|---|---|---|---|---|---|"]
+        lines += [f"| {side[x['side']]} | {x['symbol']} | {round(x['weight'] * 100)}% | {x.get('entry', x['price'])} | "
+                  f"{x.get('stop_px') or '—'} | {x.get('take_px') or '—'} | {x.get('trail_px') or '—'} |" for x in L["positions"]]
     else:
         lines.append("💤 كاش، ما في صفقات مفتوحة")
     p = L["perf"]

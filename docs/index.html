@@ -45,8 +45,9 @@ const side = x => x.side==="long" ? "🟢 شراء" : "🔴 بيع";
 function render(d){
   const R = d.rotation, L = R.live, b = R.best, p = L.perf;
   const pos = L.positions.length
-    ? L.positions.map(x=>`<tr><td>${side(x)}</td><td><b>${coin(x.symbol)}</b></td><td class="num">${Math.round(x.weight*100)}%</td><td class="num">${x.price}</td></tr>`).join("")
-    : `<tr><td colspan="4">💤 كاش، ما في صفقات مفتوحة</td></tr>`;
+    ? L.positions.map(x=>`<tr><td>${side(x)}</td><td><b>${coin(x.symbol)}</b></td><td class="num">${Math.round(x.weight*100)}%</td>
+        <td class="num">${x.entry ?? x.price}</td><td class="num bad">${x.stop_px ?? "—"}</td><td class="num good">${x.take_px ?? "—"}</td><td class="num">${x.trail_px ?? "—"}</td></tr>`).join("")
+    : `<tr><td colspan="7">💤 كاش، ما في صفقات مفتوحة</td></tr>`;
   const log = L.log.map(e=>`<tr><td class="num">${e.date}</td><td>${e.positions.length ? e.positions.map(x=>`${x.side==="long"?"🟢":"🔴"} ${coin(x.symbol)}`).join(" · ") : "💤 كاش"}</td></tr>`).join("");
   const row = (n,m) => `<tr><td>${n}</td><td class="num ${m.total>=0?"good":"bad"}">${pct(m.total)}</td><td class="num">${(m.max_dd*100).toFixed(0)}%</td>
       <td class="num">${m.trades ?? "—"}</td><td class="num">${m.win_rate===undefined?"—":Math.round(m.win_rate*100)}</td><td class="num">${pct(m.bench)}</td></tr>`;
@@ -55,14 +56,14 @@ function render(d){
   <div class="card hero">
     <h2>الإشارة الحالية</h2>
     <div class="muted">محسوبة على إغلاق ${L.as_of} (UTC)</div>
-    <div class="scroll"><table><tr><th></th><th>العملة</th><th>الحجم</th><th>السعر وقت الإشارة</th></tr>${pos}</table></div>
+    <div class="scroll"><table><tr><th></th><th>العملة</th><th>الحجم</th><th>الدخول</th><th>🛑 وقف</th><th>🎯 هدف</th><th>↘️ متحرك</th></tr>${pos}</table></div>
     <div class="row">
       <div class="stat"><div class="muted">المراجعة الجاية</div><div class="big num">${L.next_signal}</div><div class="muted">بعد 00:00 UTC</div></div>
       <div class="stat"><div class="muted">🧪 الاختبار الحي من ${L.start}</div>
         <div class="big num ${p.total>=0?"good":"bad"}">${p.days ? pct(p.total) : "—"}</div>
         <div class="muted">${p.days ? `${p.days} يوم · أقصى تراجع ${(p.max_dd*100).toFixed(0)}%` : "أول نتيجة بعد يومين"}</div></div>
     </div>
-    <div class="muted" style="margin-top:8px">بدون رافعة · بدون وقف خسارة · الخروج بيصير لما يتغيّر الترتيب بالمراجعة</div>
+    <div class="muted" style="margin-top:8px">بدون رافعة · الوقف والهدف بيتفحصوا على الإغلاق اليومي، والخروج على افتتاح اليوم اللي بعده · "—" يعني القاعدة مش مستعملة، والخروج بيصير بالمراجعة</div>
   </div>
 
   <div class="card">
