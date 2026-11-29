@@ -51,6 +51,7 @@ function render(d){
   const row = (n,m) => `<tr><td>${n}</td><td class="num ${m.total>=0?"good":"bad"}">${pct(m.total)}</td><td class="num">${(m.max_dd*100).toFixed(0)}%</td>
       <td class="num">${m.trades ?? "—"}</td><td class="num">${m.win_rate===undefined?"—":Math.round(m.win_rate*100)}</td><td class="num">${pct(m.bench)}</td></tr>`;
   document.getElementById("app").innerHTML = `
+  ${R.weak ? `<div class="card" style="border-color:var(--bad)">⚠️ <b>تحذير:</b> أفضل إعداد لقاه البوت ما كان رابح بالتدريب والتحقق مع بعض. الإشارات هون للتجربة بس.</div>` : ""}
   <div class="card hero">
     <h2>الإشارة الحالية</h2>
     <div class="muted">محسوبة على إغلاق ${L.as_of} (UTC)</div>

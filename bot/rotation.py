@@ -26,10 +26,11 @@ SHORTS = [0, 1, 2]
 FILTERS = ["none", "btc_ema50", "btc_ema200", "breadth"]
 REBALANCE = [1, 3, 7]
 SIZING = ["equal", "invvol"]     # equal weights, or calmer coins get bigger weights
-UNIVERSE = ["all", "top10"]      # all coins, or only the 10 with the most trading volume at that time
+UNIVERSE = ["core5", "all", "top10"]   # 5 core coins, all coins, or the 10 most traded at that time
+CORE5 = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "DOGEUSDT"]
 STOPS = [0.15, 0.25]             # emergency stops tried on the winner (kept only if they help)
 KEYS = ["lookback", "longs", "short", "filter", "rebalance", "sizing", "universe", "stop"]
-LIVE_VERSION = 2
+LIVE_VERSION = 3
 FILTER_AR = {"none": "بدون فلتر", "btc_ema50": "BTC فوق EMA 50 يوم",
              "btc_ema200": "BTC فوق EMA 200 يوم", "breadth": "متوسط زخم السوق إيجابي"}
 
@@ -64,7 +65,8 @@ def prepare(o, c, dv):
         ok = np.flatnonzero(np.isfinite(dv30[t]) & listed[t])
         rank[t, ok[np.argsort(-dv30[t, ok])]] = np.arange(len(ok))
     btc = c["BTCUSDT"]
-    return {"o": o, "c": c, "C": c.to_numpy(), "O": o.to_numpy(), "listed": listed, "vol": vol, "rank": rank,
+    core = np.array([col in CORE5 for col in c.columns])
+    return {"o": o, "c": c, "C": c.to_numpy(), "O": o.to_numpy(), "listed": listed, "vol": vol, "rank": rank, "core": core,
             "ema50": (btc > btc.ewm(span=50, adjust=False, min_periods=50).mean()).to_numpy(),
             "ema200": (btc > btc.ewm(span=200, adjust=False, min_periods=200).mean()).to_numpy(),
             "mom": {}}
@@ -95,6 +97,8 @@ def weights_for(params, P):
             ok = np.isfinite(row)
             if univ == "top10":
                 ok &= rank[t] < 10
+            elif univ == "core5":
+                ok &= P["core"]
             avail = np.flatnonzero(ok)
             w = np.zeros(N)
             if len(avail) >= 3:
@@ -232,7 +236,8 @@ def describe(params):
         txt.append(f"وبيع (Short) أضعف {n_ar[short]} (بس إذا زخمها سلبي)")
     if filt != "none":
         txt.append(f"الشراء بس إذا {FILTER_AR[filt]}، وإلا كاش")
-    txt.append("من بين أكبر 10 عملات حسب حجم التداول آخر 30 يوم" if univ == "top10" else "من بين كل العملات بالقائمة")
+    txt.append({"top10": "من بين أكبر 10 عملات حسب حجم التداول آخر 30 يوم",
+                "core5": "من بين 5 عملات أساسية: BTC، ETH، BNB، SOL، DOGE"}.get(univ, "من بين كل العملات بالقائمة"))
     txt.append("حجم الصفقة حسب التذبذب: العملة الأهدى بتاخد حجم أكبر" if sizing == "invvol" else "كل الصفقات بنفس الحجم")
     if stop:
         txt.append(f"وقف طوارئ: إذا صفقة خسرت {int(stop * 100)}% بتسكّر بدون ما تستنى المراجعة")
@@ -277,12 +282,13 @@ def run():
 
     # what each improvement does for the chosen momentum settings (picked on train + validation only)
     base = best["params"][:5]
-    variants = [("الأساس: حجم متساوي، كل العملات، بدون وقف", base + ("equal", "all", 0)),
-                ("+ حجم حسب التذبذب", base + ("invvol", "all", 0)),
-                ("+ أكبر 10 حسب حجم التداول", base + ("equal", "top10", 0)),
-                ("الاتنين مع بعض", base + ("invvol", "top10", 0)),
-                ("+ وقف طوارئ 15%", best["params"][:7] + (0.15,)),
-                ("+ وقف طوارئ 25%", best["params"][:7] + (0.25,))]
+    u, z = best["params"][6], best["params"][5]
+    variants = [("5 عملات أساسية، حجم متساوي", base + ("equal", "core5", 0)),
+                ("كل الـ18 عملة، حجم متساوي", base + ("equal", "all", 0)),
+                ("أكبر 10 حسب حجم التداول، حجم متساوي", base + ("equal", "top10", 0)),
+                ("+ حجم حسب التذبذب", base + ("invvol", u, 0)),
+                ("+ وقف طوارئ 15%", base + (z, u, 0.15)),
+                ("+ وقف طوارئ 25%", base + (z, u, 0.25))]
     compare = []
     for name, prm in variants:
         x = next((y for y in rows if y["params"] == prm), None) or _row(prm, P)
@@ -292,7 +298,7 @@ def run():
                         "test_total": round(float(eq.iloc[-1] - 1), 4) if len(eq) else 0.0,
                         "test_dd": round(float(1 - (eq / eq.cummax()).min()), 4) if len(eq) else 0.0})
 
-    res = {"best": block(best), "top": [block(x) for x in rows[:5]], "compare": compare,
+    res = {"weak": best["robust"] <= 0, "best": block(best), "top": [block(x) for x in rows[:5]], "compare": compare,
            "n_settings": len(rows), "coins": list(c.columns),
            "positive_test_in_top5": sum(1 for x in rows[:5] if part(x["r"], "test").add(1).prod() > 1)}
     res["live"] = live_update(best["params"], P)
