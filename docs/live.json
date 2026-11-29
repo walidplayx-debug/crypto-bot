@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "start": "2026-11-28",
  "params": [
   30,
@@ -9,6 +9,9 @@
   1,
   "equal",
   "core5",
+  0,
+  0.8,
+  0,
   0
  ],
  "symbols": [
@@ -39,7 +42,11 @@
      "symbol": "ETHUSDT",
      "side": "short",
      "weight": 1.0,
-     "price": 1647.4
+     "price": 1647.4,
+     "entry": 1647.4,
+     "stop_px": null,
+     "take_px": 329.48,
+     "trail_px": null
     }
    ],
    "key": [
