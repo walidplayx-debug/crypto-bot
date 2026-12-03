@@ -1,0 +1,676 @@
+{
+ "updated": "2026-12-03 18:52 UTC",
+ "base_params": {
+  "lookback": 30,
+  "longs": 1,
+  "short": 1,
+  "filter": "breadth",
+  "rebalance": 1,
+  "sizing": "equal",
+  "universe": "core5",
+  "stop": 0,
+  "take": 0,
+  "trail": 0,
+  "mom_exit": 0
+ },
+ "n_configs": 117,
+ "chosen": {
+  "name": "بدون إدارة: الخروج بالإشارة اليومية بس",
+  "cfg": {
+   "kind": "none"
+  },
+  "robust": 0.0662,
+  "train_score": 0.0662,
+  "valid_score": 0.079,
+  "train": {
+   "total": 47.8339,
+   "max_dd": 0.7411,
+   "trades": 339,
+   "win_rate": 0.475,
+   "avg_hours": 156.5,
+   "exits": {
+    "signal": 339
+   }
+  },
+  "valid": {
+   "total": 0.7208,
+   "max_dd": 0.4325,
+   "trades": 126,
+   "win_rate": 0.444,
+   "avg_hours": 127.8,
+   "exits": {
+    "signal": 126
+   }
+  },
+  "test": {
+   "total": -0.1363,
+   "max_dd": 0.5302,
+   "trades": 190,
+   "win_rate": 0.384,
+   "avg_hours": 132.6,
+   "exits": {
+    "signal": 190
+   }
+  }
+ },
+ "baseline": {
+  "name": "بدون إدارة: الخروج بالإشارة اليومية بس",
+  "cfg": {
+   "kind": "none"
+  },
+  "robust": 0.0662,
+  "train_score": 0.0662,
+  "valid_score": 0.079,
+  "train": {
+   "total": 47.8339,
+   "max_dd": 0.7411,
+   "trades": 339,
+   "win_rate": 0.475,
+   "avg_hours": 156.5,
+   "exits": {
+    "signal": 339
+   }
+  },
+  "valid": {
+   "total": 0.7208,
+   "max_dd": 0.4325,
+   "trades": 126,
+   "win_rate": 0.444,
+   "avg_hours": 127.8,
+   "exits": {
+    "signal": 126
+   }
+  },
+  "test": {
+   "total": -0.1363,
+   "max_dd": 0.5302,
+   "trades": 190,
+   "win_rate": 0.384,
+   "avg_hours": 132.6,
+   "exits": {
+    "signal": 190
+   }
+  }
+ },
+ "top": [
+  {
+   "name": "بدون إدارة: الخروج بالإشارة اليومية بس",
+   "cfg": {
+    "kind": "none"
+   },
+   "robust": 0.0662,
+   "train_score": 0.0662,
+   "valid_score": 0.079,
+   "train": {
+    "total": 47.8339,
+    "max_dd": 0.7411,
+    "trades": 339,
+    "win_rate": 0.475,
+    "avg_hours": 156.5,
+    "exits": {
+     "signal": 339
+    }
+   },
+   "valid": {
+    "total": 0.7208,
+    "max_dd": 0.4325,
+    "trades": 126,
+    "win_rate": 0.444,
+    "avg_hours": 127.8,
+    "exits": {
+     "signal": 126
+    }
+   },
+   "test": {
+    "total": -0.1363,
+    "max_dd": 0.5302,
+    "trades": 190,
+    "win_rate": 0.384,
+    "avg_hours": 132.6,
+    "exits": {
+     "signal": 190
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 3.0×ATR",
+   "cfg": {
+    "kind": "atr",
+    "sl": 3.0,
+    "tp": 0,
+    "breakeven": 0,
+    "partial": 0,
+    "trend": 0
+   },
+   "robust": -0.0766,
+   "train_score": -0.0766,
+   "valid_score": 0.0817,
+   "train": {
+    "total": 12.2995,
+    "max_dd": 0.7402,
+    "trades": 339,
+    "win_rate": 0.472,
+    "avg_hours": 154.4,
+    "exits": {
+     "signal": 327,
+     "stop": 12
+    }
+   },
+   "valid": {
+    "total": 0.7228,
+    "max_dd": 0.4302,
+    "trades": 126,
+    "win_rate": 0.444,
+    "avg_hours": 127.5,
+    "exits": {
+     "signal": 123,
+     "stop": 3
+    }
+   },
+   "test": {
+    "total": -0.2846,
+    "max_dd": 0.5948,
+    "trades": 190,
+    "win_rate": 0.379,
+    "avg_hours": 132.2,
+    "exits": {
+     "signal": 186,
+     "stop": 4
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 3.0×ATR · هدف 3.0R",
+   "cfg": {
+    "kind": "atr",
+    "sl": 3.0,
+    "tp": 3.0,
+    "breakeven": 0,
+    "partial": 0,
+    "trend": 0
+   },
+   "robust": -0.1028,
+   "train_score": -0.1028,
+   "valid_score": -0.083,
+   "train": {
+    "total": 12.9299,
+    "max_dd": 0.7543,
+    "trades": 339,
+    "win_rate": 0.475,
+    "avg_hours": 135.3,
+    "exits": {
+     "signal": 314,
+     "target": 14,
+     "stop": 11
+    }
+   },
+   "valid": {
+    "total": 0.3459,
+    "max_dd": 0.4302,
+    "trades": 126,
+    "win_rate": 0.444,
+    "avg_hours": 117.4,
+    "exits": {
+     "signal": 121,
+     "stop": 3,
+     "target": 2
+    }
+   },
+   "test": {
+    "total": -0.2813,
+    "max_dd": 0.5516,
+    "trades": 190,
+    "win_rate": 0.384,
+    "avg_hours": 127.4,
+    "exits": {
+     "signal": 184,
+     "stop": 3,
+     "target": 3
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 1.5×ATR · هدف 3.0R",
+   "cfg": {
+    "kind": "atr",
+    "sl": 1.5,
+    "tp": 3.0,
+    "breakeven": 0,
+    "partial": 0,
+    "trend": 0
+   },
+   "robust": -0.1064,
+   "train_score": -0.1064,
+   "valid_score": 0.0399,
+   "train": {
+    "total": 2.5253,
+    "max_dd": 0.7299,
+    "trades": 339,
+    "win_rate": 0.457,
+    "avg_hours": 103.3,
+    "exits": {
+     "signal": 264,
+     "stop": 51,
+     "target": 24
+    }
+   },
+   "valid": {
+    "total": 0.4501,
+    "max_dd": 0.3404,
+    "trades": 126,
+    "win_rate": 0.429,
+    "avg_hours": 93.9,
+    "exits": {
+     "signal": 103,
+     "stop": 16,
+     "target": 7
+    }
+   },
+   "test": {
+    "total": -0.37,
+    "max_dd": 0.6526,
+    "trades": 190,
+    "win_rate": 0.379,
+    "avg_hours": 106.3,
+    "exits": {
+     "signal": 154,
+     "stop": 29,
+     "target": 7
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 2.0×ATR · هدف 2.0R · خروج إذا الترند (EMA 50 ساعة) انقلب",
+   "cfg": {
+    "kind": "atr",
+    "sl": 2.0,
+    "tp": 2.0,
+    "breakeven": 0,
+    "partial": 0,
+    "trend": 1
+   },
+   "robust": -0.1166,
+   "train_score": -0.0617,
+   "valid_score": -0.1166,
+   "train": {
+    "total": 2.5637,
+    "max_dd": 0.3396,
+    "trades": 339,
+    "win_rate": 0.36,
+    "avg_hours": 19.7,
+    "exits": {
+     "trend": 284,
+     "signal": 42,
+     "target": 11,
+     "stop": 2
+    }
+   },
+   "valid": {
+    "total": -0.011,
+    "max_dd": 0.1961,
+    "trades": 126,
+    "win_rate": 0.278,
+    "avg_hours": 18.9,
+    "exits": {
+     "trend": 110,
+     "signal": 13,
+     "target": 3
+    }
+   },
+   "test": {
+    "total": -0.2316,
+    "max_dd": 0.4167,
+    "trades": 190,
+    "win_rate": 0.305,
+    "avg_hours": 15.8,
+    "exits": {
+     "trend": 174,
+     "signal": 13,
+     "target": 3
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 2.0×ATR · هدف 2.0R · نقطة الدخول بعد +1R · خروج إذا الترند (EMA 50 ساعة) انقلب",
+   "cfg": {
+    "kind": "atr",
+    "sl": 2.0,
+    "tp": 2.0,
+    "breakeven": 1,
+    "partial": 0,
+    "trend": 1
+   },
+   "robust": -0.1166,
+   "train_score": -0.0617,
+   "valid_score": -0.1166,
+   "train": {
+    "total": 1.6473,
+    "max_dd": 0.4546,
+    "trades": 339,
+    "win_rate": 0.357,
+    "avg_hours": 19.7,
+    "exits": {
+     "trend": 284,
+     "signal": 42,
+     "target": 10,
+     "stop": 2,
+     "breakeven": 1
+    }
+   },
+   "valid": {
+    "total": -0.011,
+    "max_dd": 0.1961,
+    "trades": 126,
+    "win_rate": 0.278,
+    "avg_hours": 18.9,
+    "exits": {
+     "trend": 110,
+     "signal": 13,
+     "target": 3
+    }
+   },
+   "test": {
+    "total": -0.2316,
+    "max_dd": 0.4167,
+    "trades": 190,
+    "win_rate": 0.305,
+    "avg_hours": 15.8,
+    "exits": {
+     "trend": 174,
+     "signal": 13,
+     "target": 3
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 3.0×ATR · هدف 3.0R (نص، والباقي متحرك)",
+   "cfg": {
+    "kind": "atr",
+    "sl": 3.0,
+    "tp": 3.0,
+    "breakeven": 0,
+    "partial": 1,
+    "trend": 0
+   },
+   "robust": -0.1228,
+   "train_score": -0.1228,
+   "valid_score": -0.0837,
+   "train": {
+    "total": 14.4086,
+    "max_dd": 0.7591,
+    "trades": 339,
+    "win_rate": 0.475,
+    "avg_hours": 138.8,
+    "exits": {
+     "signal": 316,
+     "trail": 12,
+     "stop": 11
+    }
+   },
+   "valid": {
+    "total": 0.3445,
+    "max_dd": 0.4302,
+    "trades": 126,
+    "win_rate": 0.444,
+    "avg_hours": 117.7,
+    "exits": {
+     "signal": 121,
+     "stop": 3,
+     "trail": 2
+    }
+   },
+   "test": {
+    "total": -0.2234,
+    "max_dd": 0.5155,
+    "trades": 190,
+    "win_rate": 0.384,
+    "avg_hours": 128.3,
+    "exits": {
+     "signal": 185,
+     "stop": 3,
+     "trail": 2
+    }
+   }
+  },
+  {
+   "name": "ATR: وقف 3.0×ATR · هدف 5.0R",
+   "cfg": {
+    "kind": "atr",
+    "sl": 3.0,
+    "tp": 5.0,
+    "breakeven": 0,
+    "partial": 0,
+    "trend": 0
+   },
+   "robust": -0.1246,
+   "train_score": -0.0758,
+   "valid_score": -0.1246,
+   "train": {
+    "total": 44.6472,
+    "max_dd": 0.7351,
+    "trades": 339,
+    "win_rate": 0.475,
+    "avg_hours": 144.2,
+    "exits": {
+     "signal": 319,
+     "stop": 11,
+     "target": 9
+    }
+   },
+   "valid": {
+    "total": 0.2645,
+    "max_dd": 0.4302,
+    "trades": 126,
+    "win_rate": 0.444,
+    "avg_hours": 121.5,
+    "exits": {
+     "signal": 122,
+     "stop": 3,
+     "target": 1
+    }
+   },
+   "test": {
+    "total": -0.3467,
+    "max_dd": 0.5948,
+    "trades": 190,
+    "win_rate": 0.379,
+    "avg_hours": 128.3,
+    "exits": {
+     "signal": 185,
+     "stop": 4,
+     "target": 1
+    }
+   }
+  }
+ ],
+ "fixed": [
+  {
+   "name": "ثابت: وقف 5% · هدف 15%",
+   "cfg": {
+    "kind": "fixed",
+    "sl": 0.05,
+    "tp": 0.15
+   },
+   "robust": -0.4875,
+   "train_score": -0.0056,
+   "valid_score": -0.4875,
+   "train": {
+    "total": 4.4633,
+    "max_dd": 0.3775,
+    "trades": 339,
+    "win_rate": 0.434,
+    "avg_hours": 54.4,
+    "exits": {
+     "signal": 160,
+     "stop": 127,
+     "target": 52
+    }
+   },
+   "valid": {
+    "total": -0.2944,
+    "max_dd": 0.3993,
+    "trades": 126,
+    "win_rate": 0.365,
+    "avg_hours": 69.3,
+    "exits": {
+     "signal": 75,
+     "stop": 41,
+     "target": 10
+    }
+   },
+   "test": {
+    "total": -0.0905,
+    "max_dd": 0.5316,
+    "trades": 190,
+    "win_rate": 0.358,
+    "avg_hours": 68.5,
+    "exits": {
+     "signal": 109,
+     "stop": 61,
+     "target": 20
+    }
+   }
+  },
+  {
+   "name": "ثابت: وقف 1% · هدف 5%",
+   "cfg": {
+    "kind": "fixed",
+    "sl": 0.01,
+    "tp": 0.05
+   },
+   "robust": -0.6173,
+   "train_score": -0.2072,
+   "valid_score": -0.6173,
+   "train": {
+    "total": -0.1986,
+    "max_dd": 0.4049,
+    "trades": 339,
+    "win_rate": 0.218,
+    "avg_hours": 10.1,
+    "exits": {
+     "stop": 261,
+     "target": 55,
+     "signal": 23
+    }
+   },
+   "valid": {
+    "total": -0.3754,
+    "max_dd": 0.4547,
+    "trades": 126,
+    "win_rate": 0.159,
+    "avg_hours": 14.6,
+    "exits": {
+     "stop": 102,
+     "signal": 15,
+     "target": 9
+    }
+   },
+   "test": {
+    "total": -0.4569,
+    "max_dd": 0.5251,
+    "trades": 190,
+    "win_rate": 0.142,
+    "avg_hours": 13.0,
+    "exits": {
+     "stop": 160,
+     "target": 21,
+     "signal": 9
+    }
+   }
+  },
+  {
+   "name": "ثابت: وقف 2% · هدف 6%",
+   "cfg": {
+    "kind": "fixed",
+    "sl": 0.02,
+    "tp": 0.06
+   },
+   "robust": -0.7332,
+   "train_score": -0.1585,
+   "valid_score": -0.7332,
+   "train": {
+    "total": -0.088,
+    "max_dd": 0.441,
+    "trades": 339,
+    "win_rate": 0.322,
+    "avg_hours": 19.2,
+    "exits": {
+     "stop": 212,
+     "target": 72,
+     "signal": 55
+    }
+   },
+   "valid": {
+    "total": -0.416,
+    "max_dd": 0.527,
+    "trades": 126,
+    "win_rate": 0.278,
+    "avg_hours": 28.3,
+    "exits": {
+     "stop": 82,
+     "signal": 29,
+     "target": 15
+    }
+   },
+   "test": {
+    "total": -0.4422,
+    "max_dd": 0.5294,
+    "trades": 190,
+    "win_rate": 0.253,
+    "avg_hours": 26.3,
+    "exits": {
+     "stop": 126,
+     "target": 32,
+     "signal": 32
+    }
+   }
+  },
+  {
+   "name": "ثابت: وقف 3% · هدف 9%",
+   "cfg": {
+    "kind": "fixed",
+    "sl": 0.03,
+    "tp": 0.09
+   },
+   "robust": -0.9071,
+   "train_score": -0.2946,
+   "valid_score": -0.9071,
+   "train": {
+    "total": 0.3997,
+    "max_dd": 0.3109,
+    "trades": 339,
+    "win_rate": 0.366,
+    "avg_hours": 32.7,
+    "exits": {
+     "stop": 180,
+     "signal": 96,
+     "target": 63
+    }
+   },
+   "valid": {
+    "total": -0.4855,
+    "max_dd": 0.6043,
+    "trades": 126,
+    "win_rate": 0.294,
+    "avg_hours": 37.4,
+    "exits": {
+     "stop": 68,
+     "signal": 45,
+     "target": 13
+    }
+   },
+   "test": {
+    "total": -0.4213,
+    "max_dd": 0.4997,
+    "trades": 190,
+    "win_rate": 0.295,
+    "avg_hours": 39.0,
+    "exits": {
+     "stop": 107,
+     "signal": 56,
+     "target": 27
+    }
+   }
+  }
+ ]
+}

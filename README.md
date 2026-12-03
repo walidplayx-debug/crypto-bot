@@ -38,6 +38,10 @@ python -m bot.fetch     # download / update daily candles
 python -m bot.signals   # compute the signal, write docs/ and RESULTS.md
 ```
 
+## Trade management test
+
+[`EXITS.md`](EXITS.md) replays every rotation trade on 1-hour candles with 117 exit rules (fixed % stops/targets such as 1%/5%, ATR stops, targets, breakeven, partial profit + trailing, 1-hour trend exit). On training + validation **none of them beat exiting on the daily signal alone**, so the bot keeps it that way. Run it with `python -m bot.fetch --hourly` then `python -m bot.exits`.
+
 ## Research history
 
 Before the rotation strategy, a **genetic algorithm** searched indicator-rule strategies (26 indicators, 3 timeframes, limit orders, worst-year scoring, 3 independent searches per strategy, loss analysis). After about 80 runs it found nothing that held up on the hidden test, so it was stopped. Its code is kept in [`research/`](research/) (`python -m bot.fetch --hourly`, then `python -m research.evolve`, `python -m research.report`; note that the report overwrites `docs/data.json`).
