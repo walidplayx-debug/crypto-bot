@@ -56,6 +56,28 @@
      1.0
     ]
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "positions": [
+    {
+     "symbol": "BTCUSDT",
+     "side": "short",
+     "weight": 1.0,
+     "price": 52853.16,
+     "entry": 52853.16,
+     "stop_px": null,
+     "take_px": 10570.632,
+     "trail_px": null
+    }
+   ],
+   "key": [
+    [
+     "BTCUSDT",
+     "short",
+     1.0
+    ]
+   ]
   }
  ]
 }
