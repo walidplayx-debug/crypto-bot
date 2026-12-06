@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 07:33 UTC",
+ "updated": "2026-12-06 07:18 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -61,18 +61,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": -0.2639,
-    "cagr": -0.1186,
+    "total": -0.1628,
+    "cagr": -0.0705,
     "max_dd": 0.6791,
-    "days": 886,
-    "changes_per_year": 91.9,
+    "days": 887,
+    "changes_per_year": 92.2,
     "in_market": 0.999,
     "trades": 192,
-    "win_rate": 0.422,
-    "avg_win": 0.5756,
-    "avg_loss": -0.3918,
+    "win_rate": 0.427,
+    "avg_win": 0.5794,
+    "avg_loss": -0.3945,
     "avg_days": 5.5,
-    "bench": -0.3217
+    "bench": -0.421
    }
   },
   "top": [
@@ -131,18 +131,18 @@
      "bench": 1.6411
     },
     "test": {
-     "total": -0.2029,
-     "cagr": -0.0892,
+     "total": -0.0935,
+     "cagr": -0.0396,
      "max_dd": 0.6791,
-     "days": 886,
-     "changes_per_year": 91.0,
+     "days": 887,
+     "changes_per_year": 91.4,
      "in_market": 0.999,
      "trades": 191,
-     "win_rate": 0.419,
-     "avg_win": 0.5632,
-     "avg_loss": -0.3918,
+     "win_rate": 0.424,
+     "avg_win": 0.5756,
+     "avg_loss": -0.3945,
      "avg_days": 5.5,
-     "bench": -0.3217
+     "bench": -0.421
     }
    },
    {
@@ -200,18 +200,18 @@
      "bench": 1.6411
     },
     "test": {
-     "total": -0.5848,
-     "cagr": -0.3038,
+     "total": -0.5278,
+     "cagr": -0.2657,
      "max_dd": 0.7543,
-     "days": 886,
-     "changes_per_year": 110.4,
+     "days": 887,
+     "changes_per_year": 110.7,
      "in_market": 0.999,
      "trades": 302,
-     "win_rate": 0.401,
-     "avg_win": 0.7825,
-     "avg_loss": -0.4819,
+     "win_rate": 0.404,
+     "avg_win": 0.7936,
+     "avg_loss": -0.4882,
      "avg_days": 6.0,
-     "bench": -0.3217
+     "bench": -0.421
     }
    },
    {
@@ -269,18 +269,18 @@
      "bench": 1.6411
     },
     "test": {
-     "total": -0.1268,
-     "cagr": -0.0543,
+     "total": -0.007,
+     "cagr": -0.0029,
      "max_dd": 0.6374,
-     "days": 886,
-     "changes_per_year": 126.5,
+     "days": 887,
+     "changes_per_year": 126.7,
      "in_market": 0.999,
      "trades": 191,
-     "win_rate": 0.419,
-     "avg_win": 0.5632,
-     "avg_loss": -0.3918,
+     "win_rate": 0.424,
+     "avg_win": 0.5756,
+     "avg_loss": -0.3945,
      "avg_days": 5.5,
-     "bench": -0.3217
+     "bench": -0.421
     }
    },
    {
@@ -338,18 +338,18 @@
      "bench": 1.6411
     },
     "test": {
-     "total": -0.5154,
-     "cagr": -0.258,
+     "total": -0.4489,
+     "cagr": -0.2175,
      "max_dd": 0.7454,
-     "days": 886,
-     "changes_per_year": 100.5,
+     "days": 887,
+     "changes_per_year": 100.8,
      "in_market": 0.999,
      "trades": 250,
-     "win_rate": 0.404,
-     "avg_win": 0.6001,
-     "avg_loss": -0.4422,
+     "win_rate": 0.408,
+     "avg_win": 0.656,
+     "avg_loss": -0.4444,
      "avg_days": 5.8,
-     "bench": -0.3217
+     "bench": -0.421
     }
    },
    {
@@ -407,18 +407,18 @@
      "bench": 1.6411
     },
     "test": {
-     "total": 0.7821,
-     "cagr": 0.2687,
+     "total": 1.0024,
+     "cagr": 0.3307,
      "max_dd": 0.5697,
-     "days": 886,
+     "days": 887,
      "changes_per_year": 49.8,
      "in_market": 1.0,
      "trades": 108,
      "win_rate": 0.472,
-     "avg_win": 1.1654,
+     "avg_win": 1.2605,
      "avg_loss": -0.616,
      "avg_days": 9.8,
-     "bench": -0.3217
+     "bench": -0.421
     }
    }
   ],
@@ -427,63 +427,63 @@
     "name": "5 عملات أساسية، حجم متساوي",
     "chosen": false,
     "robust": 0.1836,
-    "test_total": -0.2029,
+    "test_total": -0.0935,
     "test_dd": 0.6791
    },
    {
     "name": "كل الـ18 عملة، حجم متساوي",
     "chosen": false,
     "robust": -1.3208,
-    "test_total": -0.378,
+    "test_total": -0.2674,
     "test_dd": 0.8204
    },
    {
     "name": "أكبر 10 حسب حجم التداول، حجم متساوي",
     "chosen": false,
     "robust": -1.3627,
-    "test_total": -0.6411,
+    "test_total": -0.5774,
     "test_dd": 0.8707
    },
    {
     "name": "+ حجم حسب التذبذب",
     "chosen": false,
     "robust": 0.1516,
-    "test_total": -0.1268,
+    "test_total": -0.007,
     "test_dd": 0.6374
    },
    {
     "name": "+ وقف خسارة 15%",
     "chosen": false,
     "robust": 0.0528,
-    "test_total": -0.17,
+    "test_total": -0.0562,
     "test_dd": 0.6658
    },
    {
     "name": "+ هدف 40%",
     "chosen": false,
     "robust": 0.0835,
-    "test_total": -0.3706,
+    "test_total": -0.2842,
     "test_dd": 0.6791
    },
    {
     "name": "+ وقف متحرك 25%",
     "chosen": false,
     "robust": 0.0137,
-    "test_total": -0.1905,
+    "test_total": -0.0794,
     "test_dd": 0.6741
    },
    {
     "name": "+ خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": 0.1836,
-    "test_total": -0.2029,
+    "test_total": -0.0935,
     "test_dd": 0.6791
    },
    {
     "name": "+ أفضل تركيبة وقف/هدف (هدف 80%)",
     "chosen": true,
     "robust": 0.1983,
-    "test_total": -0.2639,
+    "test_total": -0.1628,
     "test_dd": 0.6791
    }
   ],
@@ -558,18 +558,18 @@
      "symbol": "BTCUSDT",
      "side": "short",
      "weight": 1.0,
-     "price": 45500.0,
+     "price": 43078.71,
      "entry": 52853.16,
      "stop_px": null,
      "take_px": 10570.632,
      "trail_px": null
     }
    ],
-   "as_of": "2026-12-04",
-   "next_signal": "2026-12-06",
+   "as_of": "2026-12-05",
+   "next_signal": "2026-12-07",
    "perf": {
-    "days": 5,
-    "total": 0.0167,
+    "days": 6,
+    "total": 0.1562,
     "max_dd": 0.0059
    },
    "log": [
