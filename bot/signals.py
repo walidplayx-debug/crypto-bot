@@ -29,11 +29,16 @@ def main():
     lines = ["# 📡 إشارات التناوب", "", f"آخر تحديث: **{out['updated']}**", "",
              f"## الإشارة الحالية (إغلاق {L['as_of']})", ""]
     if L["positions"]:
-        lines += ["| | العملة | الحجم | الدخول | 🛑 وقف | 🎯 هدف | ↘️ متحرك |", "|---|---|---|---|---|---|---|"]
-        lines += [f"| {side[x['side']]} | {x['symbol']} | {round(x['weight'] * 100)}% | {x.get('entry', x['price'])} | "
-                  f"{x.get('stop_px') or '—'} | {x.get('take_px') or '—'} | {x.get('trail_px') or '—'} |" for x in L["positions"]]
+        lines += ["| | العملة | الحجم | من تاريخ | الدخول | السعر هلأ | الربح | 🛑 وقف | المراجعة اليومية |",
+                  "|---|---|---|---|---|---|---|---|---|"]
+        lines += [f"| {side[x['side']]} | {x['symbol']} | {round(x['weight'] * 100)}% | {x.get('since', '—')} | "
+                  f"{x.get('entry', x['price'])} | {x['price']} | {pct(x.get('pnl', 0))} | {x.get('stop_px') or '—'} | "
+                  f"{('🟢 ' if x.get('status', ['ok'])[0] == 'ok' else '🟡 ') + x.get('status', ['', ''])[1]} |" for x in L["positions"]]
     else:
         lines.append("💤 كاش، ما في صفقات مفتوحة")
+    for x in L.get("exits_today", []):
+        lines.append(f"\n🚪 **اطلع من {side[x['side']]} {x['symbol']} على افتتاح اليوم**: {x['why']} "
+                     f"(دخول {x['entry']}، إغلاق {x['close']}، {pct(x['pnl'])})")
     p = L["perf"]
     lines += ["", f"المراجعة الجاية: **{L['next_signal']}**، بعد الساعة 00:00 UTC", "",
               f"🧪 الاختبار الحي من {L['start']}: " + (f"**{pct(p['total'])}** خلال {p['days']} يوم، "

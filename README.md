@@ -6,7 +6,11 @@ A signal bot that ranks **18 large coins** (BTC, ETH, BNB, SOL, XRP, ADA, DOGE, 
 
 📊 **Live signal:** https://walidplayx-debug.github.io/crypto-bot/ · summary in [`RESULTS.md`](RESULTS.md)
 
-## The strategy
+## The strategy (live settings)
+
+The live signal uses the original 5-coin rotation, chosen by hand: every 3 days rank BTC, ETH, BNB, SOL and DOGE by their 30-day rise, buy the two strongest, short the weakest, with a **10% stop-loss** checked on every daily close. Every open trade is reviewed daily (entry date and price, profit, distance to the stop, momentum) and an early-exit recommendation appears when the stop is hit. Because these settings were picked after seeing the hidden test, only the **live test** counts as evidence. Set `FIXED_LIVE = None` in [`bot/rotation.py`](bot/rotation.py) to go back to the automatic search.
+
+## The search
 
 Every few days the coins are ranked by how much they rose over the last N days:
 
