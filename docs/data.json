@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 04:12 UTC",
+ "updated": "2026-12-09 01:15 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 1.278,
-    "cagr": 0.4022,
+    "total": 1.2283,
+    "cagr": 0.389,
     "max_dd": 0.3929,
-    "days": 889,
-    "changes_per_year": 68.6,
+    "days": 890,
+    "changes_per_year": 68.5,
     "in_market": 1.0,
     "trades": 154,
     "win_rate": 0.448,
     "avg_win": 2.2123,
     "avg_loss": -0.6416,
     "avg_days": 11.3,
-    "bench": -0.3949
+    "bench": -0.3933
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.631,
+    "test_total": 1.5735,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 1.278,
+    "test_total": 1.2283,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.6735,
+    "test_total": 1.6151,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.631,
+    "test_total": 1.5735,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.9098,
+    "test_total": 0.8681,
     "test_dd": 0.4218
    }
   ],
@@ -186,13 +186,13 @@
      "side": "short",
      "weight": 1.0,
      "since": "2026-12-05",
-     "pnl": -0.0424,
-     "momentum": -0.3749,
+     "pnl": -0.0402,
+     "momentum": -0.3677,
      "status": [
       "ok",
       "كمّل"
      ],
-     "price": 47428.06,
+     "price": 47328.08,
      "entry": 45500.0,
      "stop_px": 50050.0,
      "take_px": null,
@@ -200,11 +200,11 @@
     }
    ],
    "exits_today": [],
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "next_signal": "2026-12-11",
    "perf": {
-    "days": 0,
-    "total": 0.0,
+    "days": 1,
+    "total": -0.0218,
     "max_dd": 0.0
    },
    "log": [
