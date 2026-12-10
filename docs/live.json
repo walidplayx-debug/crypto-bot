@@ -64,6 +64,22 @@
     ]
    ],
    "exits": []
+  },
+  {
+   "date": "2026-12-09",
+   "positions": [],
+   "key": [],
+   "exits": [
+    {
+     "symbol": "BTCUSDT",
+     "side": "short",
+     "why": "🛑 ضرب الوقف",
+     "entry": 45500.0,
+     "close": 50433.05,
+     "pnl": -0.1084,
+     "since": "2026-12-05"
+    }
+   ]
   }
  ]
 }

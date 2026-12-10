@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 01:15 UTC",
+ "updated": "2026-12-10 05:37 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 1.2283,
-    "cagr": 0.389,
+    "total": 1.2323,
+    "cagr": 0.3895,
     "max_dd": 0.3929,
-    "days": 890,
-    "changes_per_year": 68.5,
+    "days": 891,
+    "changes_per_year": 68.4,
     "in_market": 1.0,
     "trades": 154,
     "win_rate": 0.448,
     "avg_win": 2.2123,
     "avg_loss": -0.6416,
     "avg_days": 11.3,
-    "bench": -0.3933
+    "bench": -0.3959
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.5735,
+    "test_total": 1.5782,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 1.2283,
+    "test_total": 1.2323,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.6151,
+    "test_total": 1.6198,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.5735,
+    "test_total": 1.5782,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.8681,
+    "test_total": 0.8714,
     "test_dd": 0.4218
    }
   ],
@@ -180,34 +180,42 @@
     "مراجعة يومية لكل صفقة مفتوحة: إذا خسرت أكتر من الوقف على الإغلاق اليومي، بتطلع توصية خروج على افتتاح اليوم اللي بعده",
     "الخروج قبل المراجعة: وقف خسارة 10% (على الإغلاق اليومي)"
    ],
-   "positions": [
+   "positions": [],
+   "exits_today": [
     {
      "symbol": "BTCUSDT",
      "side": "short",
-     "weight": 1.0,
-     "since": "2026-12-05",
-     "pnl": -0.0402,
-     "momentum": -0.3677,
-     "status": [
-      "ok",
-      "كمّل"
-     ],
-     "price": 47328.08,
+     "why": "🛑 ضرب الوقف",
      "entry": 45500.0,
-     "stop_px": 50050.0,
-     "take_px": null,
-     "trail_px": null
+     "close": 50433.05,
+     "pnl": -0.1084,
+     "since": "2026-12-05"
     }
    ],
-   "exits_today": [],
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "next_signal": "2026-12-11",
    "perf": {
-    "days": 1,
-    "total": -0.0218,
+    "days": 2,
+    "total": -0.0201,
     "max_dd": 0.0
    },
    "log": [
+    {
+     "date": "2026-12-09",
+     "positions": [],
+     "key": [],
+     "exits": [
+      {
+       "symbol": "BTCUSDT",
+       "side": "short",
+       "why": "🛑 ضرب الوقف",
+       "entry": 45500.0,
+       "close": 50433.05,
+       "pnl": -0.1084,
+       "since": "2026-12-05"
+      }
+     ]
+    },
     {
      "date": "2026-12-06",
      "positions": [
