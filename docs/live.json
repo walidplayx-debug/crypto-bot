@@ -80,6 +80,36 @@
      "since": "2026-12-05"
     }
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "positions": [
+    {
+     "symbol": "BTCUSDT",
+     "side": "short",
+     "weight": 1.0,
+     "since": "2026-12-11",
+     "pnl": -0.0,
+     "momentum": -0.3642,
+     "status": [
+      "ok",
+      "كمّل"
+     ],
+     "price": 46920.25,
+     "entry": 46920.25,
+     "stop_px": 51612.275,
+     "take_px": null,
+     "trail_px": null
+    }
+   ],
+   "key": [
+    [
+     "BTCUSDT",
+     "short",
+     1.0
+    ]
+   ],
+   "exits": []
   }
  ]
 }

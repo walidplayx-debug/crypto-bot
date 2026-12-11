@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 05:37 UTC",
+ "updated": "2026-12-11 02:31 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 1.2323,
-    "cagr": 0.3895,
+    "total": 1.0852,
+    "cagr": 0.3508,
     "max_dd": 0.3929,
-    "days": 891,
-    "changes_per_year": 68.4,
+    "days": 892,
+    "changes_per_year": 68.3,
     "in_market": 1.0,
-    "trades": 154,
-    "win_rate": 0.448,
+    "trades": 155,
+    "win_rate": 0.445,
     "avg_win": 2.2123,
-    "avg_loss": -0.6416,
+    "avg_loss": -0.6463,
     "avg_days": 11.3,
-    "bench": -0.3959
+    "bench": -0.3828
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.5782,
+    "test_total": 1.4083,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 1.2323,
+    "test_total": 1.0852,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.6198,
+    "test_total": 1.4472,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.5782,
+    "test_total": 1.4083,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.8714,
+    "test_total": 0.7481,
     "test_dd": 0.4218
    }
   ],
@@ -180,26 +180,64 @@
     "مراجعة يومية لكل صفقة مفتوحة: إذا خسرت أكتر من الوقف على الإغلاق اليومي، بتطلع توصية خروج على افتتاح اليوم اللي بعده",
     "الخروج قبل المراجعة: وقف خسارة 10% (على الإغلاق اليومي)"
    ],
-   "positions": [],
-   "exits_today": [
+   "positions": [
     {
      "symbol": "BTCUSDT",
      "side": "short",
-     "why": "🛑 ضرب الوقف",
-     "entry": 45500.0,
-     "close": 50433.05,
-     "pnl": -0.1084,
-     "since": "2026-12-05"
+     "weight": 1.0,
+     "since": "2026-12-11",
+     "pnl": -0.0,
+     "momentum": -0.3642,
+     "status": [
+      "ok",
+      "كمّل"
+     ],
+     "price": 46920.25,
+     "entry": 46920.25,
+     "stop_px": 51612.275,
+     "take_px": null,
+     "trail_px": null
     }
    ],
-   "as_of": "2026-12-09",
-   "next_signal": "2026-12-11",
+   "exits_today": [],
+   "as_of": "2026-12-10",
+   "next_signal": "2026-12-14",
    "perf": {
-    "days": 2,
-    "total": -0.0201,
-    "max_dd": 0.0
+    "days": 3,
+    "total": -0.0846,
+    "max_dd": 0.0659
    },
    "log": [
+    {
+     "date": "2026-12-10",
+     "positions": [
+      {
+       "symbol": "BTCUSDT",
+       "side": "short",
+       "weight": 1.0,
+       "since": "2026-12-11",
+       "pnl": -0.0,
+       "momentum": -0.3642,
+       "status": [
+        "ok",
+        "كمّل"
+       ],
+       "price": 46920.25,
+       "entry": 46920.25,
+       "stop_px": 51612.275,
+       "take_px": null,
+       "trail_px": null
+      }
+     ],
+     "key": [
+      [
+       "BTCUSDT",
+       "short",
+       1.0
+      ]
+     ],
+     "exits": []
+    },
     {
      "date": "2026-12-09",
      "positions": [],
