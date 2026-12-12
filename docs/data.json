@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 02:31 UTC",
+ "updated": "2026-12-12 02:22 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 1.0852,
-    "cagr": 0.3508,
+    "total": 1.0835,
+    "cagr": 0.3499,
     "max_dd": 0.3929,
-    "days": 892,
-    "changes_per_year": 68.3,
+    "days": 893,
+    "changes_per_year": 68.7,
     "in_market": 1.0,
     "trades": 155,
     "win_rate": 0.445,
     "avg_win": 2.2123,
     "avg_loss": -0.6463,
     "avg_days": 11.3,
-    "bench": -0.3828
+    "bench": -0.4069
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.4083,
+    "test_total": 1.5753,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 1.0852,
+    "test_total": 1.0835,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.4472,
+    "test_total": 1.6169,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.4083,
+    "test_total": 1.5753,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.7481,
+    "test_total": 0.7467,
     "test_dd": 0.4218
    }
   ],
@@ -186,26 +186,26 @@
      "side": "short",
      "weight": 1.0,
      "since": "2026-12-11",
-     "pnl": -0.0,
-     "momentum": -0.3642,
+     "pnl": -0.0009,
+     "momentum": -0.3655,
      "status": [
       "ok",
       "كمّل"
      ],
-     "price": 46920.25,
-     "entry": 46920.25,
-     "stop_px": 51612.275,
+     "price": 46962.88,
+     "entry": 46921.02,
+     "stop_px": 51613.122,
      "take_px": null,
      "trail_px": null
     }
    ],
    "exits_today": [],
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "next_signal": "2026-12-14",
    "perf": {
-    "days": 3,
-    "total": -0.0846,
-    "max_dd": 0.0659
+    "days": 4,
+    "total": -0.0854,
+    "max_dd": 0.0666
    },
    "log": [
     {
