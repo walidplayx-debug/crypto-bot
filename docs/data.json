@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 06:29 UTC",
+ "updated": "2026-12-16 00:13 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 1.0499,
-    "cagr": 0.3396,
+    "total": 1.1294,
+    "cagr": 0.3601,
     "max_dd": 0.3929,
-    "days": 896,
+    "days": 897,
     "changes_per_year": 68.8,
     "in_market": 1.0,
     "trades": 155,
-    "win_rate": 0.445,
-    "avg_win": 2.2123,
-    "avg_loss": -0.6463,
+    "win_rate": 0.452,
+    "avg_win": 2.181,
+    "avg_loss": -0.6509,
     "avg_days": 11.3,
-    "bench": -0.3925
+    "bench": -0.4162
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.5357,
+    "test_total": 1.634,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 1.0499,
+    "test_total": 1.1294,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.5766,
+    "test_total": 1.6766,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.5357,
+    "test_total": 1.634,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.7185,
+    "test_total": 0.7852,
     "test_dd": 0.4218
    }
   ],
@@ -186,13 +186,13 @@
      "side": "short",
      "weight": 1.0,
      "since": "2026-12-11",
-     "pnl": 0.0252,
-     "momentum": -0.287,
+     "pnl": 0.0557,
+     "momentum": -0.322,
      "status": [
       "ok",
       "كمّل"
      ],
-     "price": 45740.22,
+     "price": 44306.35,
      "entry": 46921.02,
      "stop_px": 51613.122,
      "take_px": null,
@@ -200,11 +200,11 @@
     }
    ],
    "exits_today": [],
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-15",
    "next_signal": "2026-12-17",
    "perf": {
-    "days": 7,
-    "total": -0.1001,
+    "days": 8,
+    "total": -0.0652,
     "max_dd": 0.0819
    },
    "log": [
