@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 05:59 UTC",
+ "updated": "2026-12-31 06:00 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 0.9568,
-    "cagr": 0.3086,
+    "total": 0.9942,
+    "cagr": 0.3182,
     "max_dd": 0.3929,
-    "days": 911,
-    "changes_per_year": 67.7,
+    "days": 912,
+    "changes_per_year": 67.6,
     "in_market": 1.0,
     "trades": 155,
     "win_rate": 0.445,
     "avg_win": 2.2123,
     "avg_loss": -0.6463,
     "avg_days": 11.4,
-    "bench": -0.3934
+    "bench": -0.4017
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.4206,
+    "test_total": 1.4668,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 0.9568,
+    "test_total": 0.9942,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.4597,
+    "test_total": 1.5066,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.4206,
+    "test_total": 1.4668,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.6405,
+    "test_total": 0.6718,
     "test_dd": 0.4218
    }
   ],
@@ -186,13 +186,13 @@
      "side": "short",
      "weight": 1.0,
      "since": "2026-12-11",
-     "pnl": -0.0246,
-     "momentum": -0.1989,
+     "pnl": -0.0656,
+     "momentum": -0.1613,
      "status": [
-      "ok",
-      "كمّل"
+      "warn",
+      "انتبه: الصفقة خسرانة -6.6%، قرّبت من الوقف"
      ],
-     "price": 48074.98,
+     "price": 49999.98,
      "entry": 46921.02,
      "stop_px": 51613.122,
      "take_px": null,
@@ -200,11 +200,11 @@
     }
    ],
    "exits_today": [],
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "next_signal": "2027-01-01",
    "perf": {
-    "days": 22,
-    "total": -0.141,
+    "days": 23,
+    "total": -0.1246,
     "max_dd": 0.138
    },
    "log": [
