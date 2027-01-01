@@ -110,6 +110,46 @@
     ]
    ],
    "exits": []
+  },
+  {
+   "date": "2026-12-31",
+   "positions": [
+    {
+     "symbol": "DOGEUSDT",
+     "side": "short",
+     "weight": 1.0,
+     "since": "2027-01-01",
+     "pnl": -0.0,
+     "momentum": -0.2144,
+     "status": [
+      "ok",
+      "كمّل"
+     ],
+     "price": 0.04614,
+     "entry": 0.04614,
+     "stop_px": 0.050754,
+     "take_px": null,
+     "trail_px": null
+    }
+   ],
+   "key": [
+    [
+     "DOGEUSDT",
+     "short",
+     1.0
+    ]
+   ],
+   "exits": [
+    {
+     "symbol": "BTCUSDT",
+     "side": "short",
+     "why": "الترتيب تغيّر بالمراجعة",
+     "entry": 46921.02,
+     "close": 49382.95,
+     "pnl": -0.0525,
+     "since": "2026-12-11"
+    }
+   ]
   }
  ]
 }

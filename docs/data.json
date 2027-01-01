@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 06:00 UTC",
+ "updated": "2027-01-01 06:32 UTC",
  "split": {
   "train_end": "2023-01-01",
   "valid_end": "2024-07-01"
@@ -62,18 +62,18 @@
     "bench": 1.6411
    },
    "test": {
-    "total": 0.9942,
-    "cagr": 0.3182,
+    "total": 0.9137,
+    "cagr": 0.2962,
     "max_dd": 0.3929,
-    "days": 912,
+    "days": 913,
     "changes_per_year": 67.6,
     "in_market": 1.0,
-    "trades": 155,
-    "win_rate": 0.445,
+    "trades": 156,
+    "win_rate": 0.442,
     "avg_win": 2.2123,
-    "avg_loss": -0.6463,
-    "avg_days": 11.4,
-    "bench": -0.4017
+    "avg_loss": -0.6416,
+    "avg_days": 11.3,
+    "bench": -0.3834
    }
   },
   "top": [],
@@ -82,35 +82,35 @@
     "name": "بدون وقف",
     "chosen": false,
     "robust": -0.2684,
-    "test_total": 1.4668,
+    "test_total": 1.3672,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10%",
     "chosen": true,
     "robust": -0.2631,
-    "test_total": 0.9942,
+    "test_total": 0.9137,
     "test_dd": 0.3929
    },
    {
     "name": "وقف 15%",
     "chosen": false,
     "robust": -0.3606,
-    "test_total": 1.5066,
+    "test_total": 1.4055,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 25%",
     "chosen": false,
     "robust": -0.2626,
-    "test_total": 1.4668,
+    "test_total": 1.3672,
     "test_dd": 0.4017
    },
    {
     "name": "وقف 10% + خروج إذا انقلب الزخم",
     "chosen": false,
     "robust": -0.2802,
-    "test_total": 0.6718,
+    "test_total": 0.6044,
     "test_dd": 0.4218
    }
   ],
@@ -182,32 +182,82 @@
    ],
    "positions": [
     {
-     "symbol": "BTCUSDT",
+     "symbol": "DOGEUSDT",
      "side": "short",
      "weight": 1.0,
-     "since": "2026-12-11",
-     "pnl": -0.0656,
-     "momentum": -0.1613,
+     "since": "2027-01-01",
+     "pnl": -0.0,
+     "momentum": -0.2144,
      "status": [
-      "warn",
-      "انتبه: الصفقة خسرانة -6.6%، قرّبت من الوقف"
+      "ok",
+      "كمّل"
      ],
-     "price": 49999.98,
-     "entry": 46921.02,
-     "stop_px": 51613.122,
+     "price": 0.04614,
+     "entry": 0.04614,
+     "stop_px": 0.050754,
      "take_px": null,
      "trail_px": null
     }
    ],
-   "exits_today": [],
-   "as_of": "2026-12-30",
-   "next_signal": "2027-01-01",
+   "exits_today": [
+    {
+     "symbol": "BTCUSDT",
+     "side": "short",
+     "why": "الترتيب تغيّر بالمراجعة",
+     "entry": 46921.02,
+     "close": 49382.95,
+     "pnl": -0.0525,
+     "since": "2026-12-11"
+    }
+   ],
+   "as_of": "2026-12-31",
+   "next_signal": "2027-01-04",
    "perf": {
-    "days": 23,
-    "total": -0.1246,
-    "max_dd": 0.138
+    "days": 24,
+    "total": -0.1599,
+    "max_dd": 0.1427
    },
    "log": [
+    {
+     "date": "2026-12-31",
+     "positions": [
+      {
+       "symbol": "DOGEUSDT",
+       "side": "short",
+       "weight": 1.0,
+       "since": "2027-01-01",
+       "pnl": -0.0,
+       "momentum": -0.2144,
+       "status": [
+        "ok",
+        "كمّل"
+       ],
+       "price": 0.04614,
+       "entry": 0.04614,
+       "stop_px": 0.050754,
+       "take_px": null,
+       "trail_px": null
+      }
+     ],
+     "key": [
+      [
+       "DOGEUSDT",
+       "short",
+       1.0
+      ]
+     ],
+     "exits": [
+      {
+       "symbol": "BTCUSDT",
+       "side": "short",
+       "why": "الترتيب تغيّر بالمراجعة",
+       "entry": 46921.02,
+       "close": 49382.95,
+       "pnl": -0.0525,
+       "since": "2026-12-11"
+      }
+     ]
+    },
     {
      "date": "2026-12-10",
      "positions": [
